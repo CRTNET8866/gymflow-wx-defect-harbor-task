@@ -1,0 +1,89 @@
+diff --git a/pages/list/list.js b/pages/list/list.js
+index b3326d3..93527b9 100644
+--- a/pages/list/list.js
++++ b/pages/list/list.js
+@@ -25,16 +25,12 @@ function listPage({ store, wx }) {
+     },
+ 
+     refresh() {
+-      const rows = this.data.rows;
+-      rows.length = 0;
+-      for (const record of store.list()) {
+-        rows.push({
+-          id: record.id,
+-          title: record.className,
+-          date: record.date,
+-          tag: record.tag,
+-        });
+-      }
++      const rows = store.list().map((record) => ({
++        id: record.id,
++        title: record.className,
++        date: record.date,
++        tag: record.tag,
++      }));
+       this.setData({
+         rows,
+         total: rows.length,
+diff --git a/utils/stats.js b/utils/stats.js
+index ae790ba..170d44b 100644
+--- a/utils/stats.js
++++ b/utils/stats.js
+@@ -3,12 +3,14 @@
+ const { parseIsoDate, formatIsoDate } = require('./check-in.js');
+ 
+ /**
+- * The Monday of the week that contains [iso]. Weeks run Monday to Sunday.
++ * The Monday of the week that contains [iso]. Weeks run Monday to Sunday, so a
++ * Sunday belongs to the week that began on the Monday six days earlier.
+  */
+ function weekStart(iso) {
+   const date = parseIsoDate(iso);
+   const weekday = date.getUTCDay(); // 0 = Sunday
+-  date.setUTCDate(date.getUTCDate() - weekday);
++  const daysSinceMonday = (weekday + 6) % 7;
++  date.setUTCDate(date.getUTCDate() - daysSinceMonday);
+   return formatIsoDate(date);
+ }
+ 
+@@ -31,18 +33,18 @@ function weeklyStreak(records, referenceIso) {
+   return streak;
+ }
+ 
+-/** Records whose tag matches [tag]. */
++/** Records whose tag is exactly [tag]. An empty tag keeps every record. */
+ function filterByTag(records, tag) {
+   if (!tag) {
+     return records.slice();
+   }
+-  return records.filter((record) => String(record.tag).includes(tag));
++  return records.filter((record) => record.tag === tag);
+ }
+ 
+-/** Records dated between [fromIso] and [toIso]. */
++/** Records dated between [fromIso] and [toIso], both ends included. */
+ function filterByDateRange(records, fromIso, toIso) {
+   return records.filter(
+-    (record) => record.date > fromIso && record.date < toIso,
++    (record) => record.date >= fromIso && record.date <= toIso,
+   );
+ }
+ 
+diff --git a/utils/store.js b/utils/store.js
+index d43046c..64682f7 100644
+--- a/utils/store.js
++++ b/utils/store.js
+@@ -63,12 +63,7 @@ function createStore(records) {
+       if (all.length === 0) {
+         return null;
+       }
+-      const latest = all
+-        .slice()
+-        .sort((left, right) => (left.date < right.date ? 1 : left.date > right.date ? -1 : 0))[0];
+-      const index = all.findIndex((record) => record.id === latest.id);
+-      all.splice(index, 1);
+-      return latest;
++      return all.pop();
+     },
+     lastAdded() {
+       return all.length === 0 ? null : all[all.length - 1];

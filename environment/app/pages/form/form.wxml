@@ -1,0 +1,9 @@
+<view class="page">
+  <view class="form">
+    <input placeholder="Class name" value="{{className}}" data-field="className" bindinput="onInput" />
+    <input placeholder="Date yyyy-MM-dd" value="{{date}}" data-field="date" bindinput="onInput" />
+    <input placeholder="Tag" value="{{tag}}" data-field="tag" bindinput="onInput" />
+    <button bindtap="onSubmit">Save</button>
+    <text wx:if="{{error}}" class="error">{{error}}</text>
+  </view>
+</view>

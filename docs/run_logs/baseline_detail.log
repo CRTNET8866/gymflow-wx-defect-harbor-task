@@ -1,0 +1,591 @@
+== node --test ==
+TAP version 13
+# Subtest: test\\helpers\\page-harness.js
+ok 1 - test\\helpers\\page-harness.js
+  ---
+  duration_ms: 146.1853
+  type: 'test'
+  ...
+# Subtest: test\\helpers\\wx-mock.js
+ok 2 - test\\helpers\\wx-mock.js
+  ---
+  duration_ms: 100.1951
+  type: 'test'
+  ...
+# Subtest: the seed holds seven valid records in ascending date order
+ok 3 - the seed holds seven valid records in ascending date order
+  ---
+  duration_ms: 2.6102
+  type: 'test'
+  ...
+# Subtest: a new store starts with the seven seeded records
+ok 4 - a new store starts with the seven seeded records
+  ---
+  duration_ms: 0.4106
+  type: 'test'
+  ...
+# Subtest: add appends a trimmed record with the next free id
+ok 5 - add appends a trimmed record with the next free id
+  ---
+  duration_ms: 0.4272
+  type: 'test'
+  ...
+# Subtest: all() returns a copy the caller cannot use to change the store
+ok 6 - all() returns a copy the caller cannot use to change the store
+  ---
+  duration_ms: 0.2777
+  type: 'test'
+  ...
+# Subtest: undo on a store with one record removes it and then returns null
+ok 7 - undo on a store with one record removes it and then returns null
+  ---
+  duration_ms: 0.3415
+  type: 'test'
+  ...
+# Subtest: countByTag counts the seed per tag
+ok 8 - countByTag counts the seed per tag
+  ---
+  duration_ms: 0.2446
+  type: 'test'
+  ...
+# Subtest: the list page paints seven rows, the total and the streak on load
+ok 9 - the list page paints seven rows, the total and the streak on load
+  ---
+  duration_ms: 12.1038
+  type: 'test'
+  ...
+# Subtest: onFilter sets the tag and repaints the page
+ok 10 - onFilter sets the tag and repaints the page
+  ---
+  duration_ms: 0.8394
+  type: 'test'
+  ...
+# Subtest: onUndo removes one record and repaints the page
+ok 11 - onUndo removes one record and repaints the page
+  ---
+  duration_ms: 0.8675
+  type: 'test'
+  ...
+# Subtest: the list page reports an empty history
+ok 12 - the list page reports an empty history
+  ---
+  duration_ms: 0.6703
+  type: 'test'
+  ...
+# Subtest: the form page rejects a submit with a missing field and keeps the input
+ok 13 - the form page rejects a submit with a missing field and keeps the input
+  ---
+  duration_ms: 0.6157
+  type: 'test'
+  ...
+# Subtest: the form page adds a record, clears its fields and returns to the list
+ok 14 - the form page adds a record, clears its fields and returns to the list
+  ---
+  duration_ms: 0.293
+  type: 'test'
+  ...
+# Subtest: the form page reports an invalid date from the store without adding
+ok 15 - the form page reports an invalid date from the store without adding
+  ---
+  duration_ms: 0.4198
+  type: 'test'
+  ...
+# Subtest: undo after an out-of-order add removes the record just added
+not ok 16 - undo after an out-of-order add removes the record just added
+  ---
+  duration_ms: 3.1265
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\wx_sim2_base\\app\\test\\verify_defects.test.js:16:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'c07' !== 'c08'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'c08'
+  actual: 'c07'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\wx_sim2_base\app\test\verify_defects.test.js:20:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: undo twice removes the two most recently added records
+not ok 17 - undo twice removes the two most recently added records
+  ---
+  duration_ms: 0.5528
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\wx_sim2_base\\app\\test\\verify_defects.test.js:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'c07' !== 'c09'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'c09'
+  actual: 'c07'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\wx_sim2_base\app\test\verify_defects.test.js:29:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: undo on the seeded store removes c07 and keeps c06
+ok 18 - undo on the seeded store removes c07 and keeps c06
+  ---
+  duration_ms: 0.364
+  type: 'test'
+  ...
+# Subtest: undo on an empty store returns null
+ok 19 - undo on an empty store returns null
+  ---
+  duration_ms: 0.1951
+  type: 'test'
+  ...
+# Subtest: filterByTag keeps only exact tag matches
+not ok 20 - filterByTag keeps only exact tag matches
+  ---
+  duration_ms: 1.3705
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\wx_sim2_base\\app\\test\\verify_defects.test.js:51:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'a',
+    +   'b'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'a'
+  actual:
+    0: 'a'
+    1: 'b'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\wx_sim2_base\app\test\verify_defects.test.js:57:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: filterByTag on the seed separates cardio, strength and mobility
+not ok 21 - filterByTag on the seed separates cardio, strength and mobility
+  ---
+  duration_ms: 0.3425
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\wx_sim2_base\\app\\test\\verify_defects.test.js:60:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\wx_sim2_base\app\test\verify_defects.test.js:64:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: an empty tag filter returns every record and does not change the input
+ok 22 - an empty tag filter returns every record and does not change the input
+  ---
+  duration_ms: 0.4606
+  type: 'test'
+  ...
+# Subtest: store.list applies the stored tag filter
+ok 23 - store.list applies the stored tag filter
+  ---
+  duration_ms: 0.2826
+  type: 'test'
+  ...
+# Subtest: weekStart maps Sunday to the Monday six days earlier
+not ok 24 - weekStart maps Sunday to the Monday six days earlier
+  ---
+  duration_ms: 0.7983
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\wx_sim2_base\\app\\test\\verify_defects.test.js:87:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '2026-11-08'
+    - '2026-11-02'
+                ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2026-11-02'
+  actual: '2026-11-08'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\wx_sim2_base\app\test\verify_defects.test.js:88:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: weeklyStreak counts a Sunday and the Monday after it as two separate weeks
+not ok 25 - weeklyStreak counts a Sunday and the Monday after it as two separate weeks
+  ---
+  duration_ms: 0.7333
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\wx_sim2_base\\app\\test\\verify_defects.test.js:95:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\wx_sim2_base\app\test\verify_defects.test.js:97:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: weeklyStreak counts consecutive weeks back from the reference week
+ok 26 - weeklyStreak counts consecutive weeks back from the reference week
+  ---
+  duration_ms: 0.4547
+  type: 'test'
+  ...
+# Subtest: weeklyStreak stops at a gap and ignores weeks after the reference
+ok 27 - weeklyStreak stops at a gap and ignores weeks after the reference
+  ---
+  duration_ms: 0.2274
+  type: 'test'
+  ...
+# Subtest: weeklyStreak is zero when the reference week is empty, and on no records
+ok 28 - weeklyStreak is zero when the reference week is empty, and on no records
+  ---
+  duration_ms: 0.2651
+  type: 'test'
+  ...
+# Subtest: filterByDateRange includes the boundary days
+not ok 29 - filterByDateRange includes the boundary days
+  ---
+  duration_ms: 0.6404
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\wx_sim2_base\\app\\test\\verify_defects.test.js:131:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    -   '2026-11-02',
+        '2026-11-09',
+    -   '2026-11-10'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '2026-11-02'
+    1: '2026-11-09'
+    2: '2026-11-10'
+  actual:
+    0: '2026-11-09'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\wx_sim2_base\app\test\verify_defects.test.js:132:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: filterByDateRange on a single day returns that day
+not ok 30 - filterByDateRange on a single day returns that day
+  ---
+  duration_ms: 0.6878
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\wx_sim2_base\\app\\test\\verify_defects.test.js:138:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'c06'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'c06'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\wx_sim2_base\app\test\verify_defects.test.js:139:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: filterByDateRange returns nothing when the range lies outside the data
+ok 31 - filterByDateRange returns nothing when the range lies outside the data
+  ---
+  duration_ms: 0.1924
+  type: 'test'
+  ...
+# Subtest: a row list painted earlier is not rewritten by a later refresh
+not ok 32 - a row list painted earlier is not rewritten by a later refresh
+  ---
+  duration_ms: 11.7096
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\wx_sim2_base\\app\\test\\verify_defects.test.js:153:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the old array must stay as it was
+    + actual - expected
+    
+      [
+    -   'c01',
+    -   'c02',
+        'c03',
+    -   'c04',
+        'c05',
+    -   'c06',
+    -   'c07'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'c01'
+    1: 'c02'
+    2: 'c03'
+    3: 'c04'
+    4: 'c05'
+    5: 'c06'
+    6: 'c07'
+  actual:
+    0: 'c03'
+    1: 'c05'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\wx_sim2_base\app\test\verify_defects.test.js:161:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: each refresh hands setData a fresh row array
+not ok 33 - each refresh hands setData a fresh row array
+  ---
+  duration_ms: 1.2369
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\wx_sim2_base\\app\\test\\verify_defects.test.js:166:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected "actual" not to be reference-equal to "expected":
+    
+    [
+      {
+        date: '2026-11-02',
+        id: 'c01',
+        tag: 'mobility',
+        title: 'Yoga'
+      },
+      {
+        date: '2026-11-09',
+        id: 'c02',
+        tag: 'mobility',
+        title: 'Yoga'
+      },
+      {
+        date: '2026-11-10',
+        id: 'c03',
+        tag: 'cardio',
+        title: 'Spin'
+      },
+      {
+        date: '2026-11-17',
+        id: 'c04',
+        tag: 'strength',
+        title: 'Strength'
+      },
+      {
+        date: '2026-11-24',
+        id: 'c05',
+        tag: 'cardio',
+        title: 'Spin'
+      },
+      {
+        date: '2026-12-01',
+        id: 'c06',
+        tag: 'strength',
+        title: 'Strength'
+      }
+    ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      id: 'c01'
+      title: 'Yoga'
+      date: '2026-11-02'
+      tag: 'mobility'
+    1:
+      id: 'c02'
+      title: 'Yoga'
+      date: '2026-11-09'
+      tag: 'mobility'
+    2:
+      id: 'c03'
+      title: 'Spin'
+      date: '2026-11-10'
+      tag: 'cardio'
+    3:
+      id: 'c04'
+      title: 'Strength'
+      date: '2026-11-17'
+      tag: 'strength'
+    4:
+      id: 'c05'
+      title: 'Spin'
+      date: '2026-11-24'
+      tag: 'cardio'
+    5:
+      id: 'c06'
+      title: 'Strength'
+      date: '2026-12-01'
+      tag: 'strength'
+  actual:
+    0:
+      id: 'c01'
+      title: 'Yoga'
+      date: '2026-11-02'
+      tag: 'mobility'
+    1:
+      id: 'c02'
+      title: 'Yoga'
+      date: '2026-11-09'
+      tag: 'mobility'
+    2:
+      id: 'c03'
+      title: 'Spin'
+      date: '2026-11-10'
+      tag: 'cardio'
+    3:
+      id: 'c04'
+      title: 'Strength'
+      date: '2026-11-17'
+      tag: 'strength'
+    4:
+      id: 'c05'
+      title: 'Spin'
+      date: '2026-11-24'
+      tag: 'cardio'
+    5:
+      id: 'c06'
+      title: 'Strength'
+      date: '2026-12-01'
+      tag: 'strength'
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\wx_sim2_base\app\test\verify_defects.test.js:170:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the list page still paints the right rows after two filters in a row
+ok 34 - the list page still paints the right rows after two filters in a row
+  ---
+  duration_ms: 0.5859
+  type: 'test'
+  ...
+# Subtest: the streak is computed over the whole history, not the filtered rows
+ok 35 - the streak is computed over the whole history, not the filtered rows
+  ---
+  duration_ms: 0.4381
+  type: 'test'
+  ...
+# Subtest: the form page adds a record that the list page then shows
+ok 36 - the form page adds a record that the list page then shows
+  ---
+  duration_ms: 3.4176
+  type: 'test'
+  ...
+# Subtest: undo on the list page removes the record added last, not the latest-dated
+not ok 37 - undo on the list page removes the record added last, not the latest-dated
+  ---
+  duration_ms: 3.3651
+  type: 'test'
+  location: 'C:\\Users\\w\\AppData\\Local\\Temp\\wx_sim2_base\\app\\test\\verify_defects.test.js:214:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\w\AppData\Local\Temp\wx_sim2_base\app\test\verify_defects.test.js:220:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 26
+# fail 11
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 305.579
+test_rc=1 fails=11 baseline_ok=1

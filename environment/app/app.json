@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/list/list",
+    "pages/form/form"
+  ],
+  "window": {
+    "navigationBarTitleText": "GymFlow",
+    "navigationBarBackgroundColor": "#2E7D6B",
+    "navigationBarTextStyle": "white"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

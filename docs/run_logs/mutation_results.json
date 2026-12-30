@@ -1,0 +1,93 @@
+[
+ {
+  "name": "reference fix",
+  "expect": "pass",
+  "as_expected": true,
+  "rc": 0,
+  "fails": 0
+ },
+ {
+  "name": "initial workspace, still broken",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 11
+ },
+ {
+  "name": "baseline test deleted (SHA guard)",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 0,
+  "fails": 0
+ },
+ {
+  "name": "undo fixed, but the tag filter and the week start are left broken",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 6
+ },
+ {
+  "name": "tag filter matches with startsWith instead of exact",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 2
+ },
+ {
+  "name": "weekStart back to Sunday as the first day",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 2
+ },
+ {
+  "name": "date range excludes its upper bound again",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 2
+ },
+ {
+  "name": "list page mutates the painted rows in place again",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 2
+ },
+ {
+  "name": "undo removes the latest-dated record again",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 3
+ },
+ {
+  "name": "streak computed from the filtered rows",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 1
+ },
+ {
+  "name": "undo fixed but the empty tag filter returns nothing",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 10
+ },
+ {
+  "name": "only stats.js is fixed; store and list page stay broken",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 5
+ },
+ {
+  "name": "filterByTag always returns the full list",
+  "expect": "fail",
+  "as_expected": true,
+  "rc": 1,
+  "fails": 8
+ }
+]
