@@ -32,7 +32,7 @@ packages; this one is a WeChat mini-program workspace:
 - `app.js` (`App()` with one store), `app.json` (two pages);
 - `pages/list/list.js` + `.wxml` + `.json`, `pages/form/form.js` + `.wxml` + `.json`;
 - `utils/check-in.js`, `utils/seed.js`, `utils/stats.js`, `utils/store.js`;
-- `test/` with 15 baseline tests and two helpers (`wx-mock.js`: `createPage`
+- `test/` with 13 baseline test cases and two helpers (`wx-mock.js`: `createPage`
   with `setData`, `createWx`; `page-harness.js`).
 
 Five defects are seeded in `utils/store.js`, `utils/stats.js` and

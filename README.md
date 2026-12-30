@@ -8,9 +8,9 @@ ClawHunt brief **"B5 缺陷修复·微信小程序·专家"** (the 18788 / 18789
 | Requirement | Where it lives |
 | --- | --- |
 | 一道完整的题 | `instruction.md`, `task.toml` |
-| 初始 workspace | `environment/app/` — working mini-program, 15 passing tests, 5 seeded defects |
+| 初始 workspace | `environment/app/` — working mini-program, 13 passing test cases, 5 seeded defects |
 | 参考解 | `solution/reference.patch` + `solution/solve.sh` |
-| verifier | `tests/test.sh` + `tests/cases/defects.test.js` (22 new cases; 37 with the 15 baseline) |
+| verifier | `tests/test.sh` + `tests/cases/defects.test.js` (22 new cases; 35 cases in total, `node --test` reports 37 with the two helper modules) |
 | 独立复核 | `tests/test_review.md` |
 | 来源与授权 | `docs/provenance.md`, `docs/licenses.md` |
 | 实跑日志 / 变异 / 截图 | `docs/run_logs/`, `tests/run_mutations.py`, `docs/screenshots/` |
@@ -34,7 +34,7 @@ add form, a 15-test baseline suite, and an in-process WeChat double
 ## Verified locally (Windows, Node.js 22.18.0)
 
 - Baseline: reward 0.0, 11 failing cases, `baseline_ok=1`.
-- Reference: reward 1.0, `# tests 37 / # pass 37 / # fail 0`.
+- Reference: reward 1.0, `# tests 37 / # pass 37 / # fail 0` (13 baseline cases + 22 new cases + two helper modules `node --test` lists as empty files).
 - Mutation matrix (`docs/run_logs/mutation_results.json`): 10 mutants plus the
   untouched baseline — all as expected; the SHA-256 guard catches a deleted
   baseline test even though `node --test` stays green.
@@ -47,7 +47,8 @@ bash tests/test.sh   # GYMFLOW_ROOT=/app GYMFLOW_CASES_DIR=/tests/cases GYMFLOW_
 
 1. SHA-256 of `test/helpers/page-harness.js`, `test/helpers/wx-mock.js`,
    `test/pages.test.js`.
-2. `node --test` over the 15 baseline tests + 22 new cases (37 total).
+2. `node --test` over the 13 baseline cases + 22 new cases (35 cases; `node --test`
+   reports 37 entries including the two helper modules).
 3. One `reward.txt` / `reward.json` write; `ENV_ERROR` and no score if the
    workspace is missing.
 

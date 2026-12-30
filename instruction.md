@@ -1,8 +1,9 @@
 # GymFlow 小程序 — five reported bugs
 
 You maintain **GymFlow**, a small WeChat mini-program for logging gym classes
-(in `/app`). It loads, its two pages work, and its 15 baseline tests pass
-(`node --test`). Five bugs were reported by users. Fix them, without changing
+(in `/app`). It loads, its two pages work, and its 13 baseline test cases pass
+(`node --test` reports 15 entries: the 13 cases plus its two helper modules).
+Five bugs were reported by users. Fix them, without changing
 the behaviour the baseline tests already describe.
 
 ## Environment
@@ -82,7 +83,7 @@ not change it.
 
 ## What must keep working
 
-The 15 baseline tests cover: the seed (7 valid records, ascending dates), the
+The 13 baseline cases cover: the seed (7 valid records, ascending dates), the
 initial store, `add` (next id, trimming, validation of class name / date /
 tag), `all()` returning copies, undo on a one-record store, `countByTag`, the
 list page on load, `onFilter` and `onUndo`, the empty history, and the form
@@ -94,12 +95,13 @@ page (missing field, valid submit, invalid date).
 
 1. SHA-256 of `test/helpers/page-harness.js`, `test/helpers/wx-mock.js`,
    `test/pages.test.js` (any edit → `baseline_ok=0`, reward 0);
-2. `node --test` over the 15 baseline tests plus 22 new black-box cases
-   (`tests/cases/defects.test.js`, 37 tests in total).
+2. `node --test` over the 13 baseline test cases plus 22 new black-box cases
+   (`tests/cases/defects.test.js`). `node --test` reports 37 entries: 35 cases
+   plus the two helper modules it lists as empty files.
 
 The cases read only the public store, the exported stats helpers, the page
 factories and the wx double.
 
 ```
-cd /app && node --test            # all 37 should pass after the fix
+cd /app && node --test            # reports 37 passing entries after the fix
 ```

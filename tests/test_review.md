@@ -6,9 +6,9 @@ acceptance criteria. Date: 2026-12-30.
 | # | Question | Verdict | Evidence / fix |
 | --- | --- | --- | --- |
 | 1 | Does each user report point at exactly one seeded defect? | PASS | instruction.md describes undo, tag filter, Sunday/Monday week, date range and the mutated `rows` array; each maps to one spot in `utils/store.js`, `utils/stats.js` or `pages/list/list.js`. |
-| 2 | Does the baseline pass 15 tests before any fix? | PASS | `node --test` on the untouched tree: 15/15 (`# pass 15`, `# fail 0`). |
+| 2 | Does the baseline pass before any fix? | PASS | `node --test` on the untouched tree: 13 cases in `test/pages.test.js` + the two helper modules listed as empty files = 15 entries, all passing (`# pass 15`, `# fail 0`). |
 | 3 | Does the untouched tree fail the verifier? | PASS | reward 0.0, 11 failing cases, `baseline_ok=1`. |
-| 4 | Does the reference pass everything? | PASS | reward 1.0, 37/37 tests, `failing_tests=0`. |
+| 4 | Does the reference pass everything? | PASS | reward 1.0, 37/37 entries, `failing_tests=0`. |
 | 5 | Do partial fixes fail? | PASS | 10 mutants, all as expected: stats-only 6 fails, startsWith 2, Sunday week 2, exclusive range 2, in-place rows 2, latest-dated undo 3, streak-scope 1, empty-filter 10, store+list unfixed 5, constant filter 8. |
 | 6 | Does the guard catch a deleted baseline test? | PASS | Removing `test/pages.test.js` leaves `node --test` green but `tests/test.sh` reports `baseline_ok=0`, reward 0.0. |
 | 7 | Are the assertions black-box? | PASS | The cases call `createStore`, the exported `*` helpers, `listPage` / `formPage` factories and `createPage`; they read `page.data` and return values only. |
